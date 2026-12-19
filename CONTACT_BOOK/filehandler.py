@@ -10,3 +10,5 @@ def save_contacts(contacts=None):
             file.write(f"{name}:{phone_number}\n")
 # 1
 # 2
+# 3
+# 4
