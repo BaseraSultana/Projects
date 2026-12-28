@@ -26,6 +26,3 @@ def display_products():
     print("-------Products:--------\n")
     for product in products:
         print(product, "\n")
-
-
-display_products()
