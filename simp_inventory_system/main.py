@@ -13,8 +13,5 @@ products = {}
 
 
 def add_product(name, price, stock):
+    """Add a product to the inventory."""
     products.update({"name": name, "price": price, "stock": stock})
-
-
-add_product("laptop", 700000, 4)
-print(products)
