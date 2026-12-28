@@ -26,3 +26,15 @@ def display_products():
     print("-------Products:--------\n")
     for product in products:
         print(product, "\n")
+
+
+def search_product(name):
+    """Search for a product by name and display it if found."""
+    if not products:
+        print("No products available...")
+        return
+    for product in products:
+        if product["name"] == name:
+            print(product)
+        else:
+            print("Product not found!")
