@@ -9,9 +9,23 @@
 # update_stock()	Change available stock
 # calculate_inventory_value()	Calculate total inventory value
 # You don't have to complete this today. Focus on understanding how the functions interact.
-products = {}
+products = []
 
 
 def add_product(name, price, stock):
     """Add a product to the inventory."""
-    products.update({"name": name, "price": price, "stock": stock})
+    products.append({"name": name, "price": price, "stock": stock})
+
+
+def display_products():
+    """Display all products currently in the inventory."""
+    if not products:
+        print("No products available...")
+        return
+    else:
+        print("-------Products:--------\n")
+        for product in products:
+            print(product, "\n")
+
+
+display_products()
