@@ -22,10 +22,10 @@ def display_products():
     if not products:
         print("No products available...")
         return
-    else:
-        print("-------Products:--------\n")
-        for product in products:
-            print(product, "\n")
+
+    print("-------Products:--------\n")
+    for product in products:
+        print(product, "\n")
 
 
 display_products()
