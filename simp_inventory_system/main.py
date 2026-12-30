@@ -12,6 +12,7 @@ def load_products():
 
 
 def save_products():
+    """Save the current inventory to the JSON file."""
     with JSON_FILE.open("w", encoding="utf-8") as file:
         json.dump(products, file, indent=4)
 
