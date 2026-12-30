@@ -5,6 +5,7 @@ JSON_FILE = Path(__file__).with_name("products.json")
 
 
 def load_products():
+    """Load the inventory from the JSON file."""
     if JSON_FILE.exists():
         with JSON_FILE.open("r", encoding="utf-8") as file:
             return json.load(file)
@@ -71,7 +72,7 @@ def calculate_inventory_value():
     print("Total Inventory Value: ", total)
 
 
-# add_product("Laptop", 50000,  5)
-# add_product("Mouse", 800, 0)
-# add_product("Keyboard", 1500,  8)
-# add_product("Monitor",  12000,  3)
+add_product("Laptop", 50000,  5)
+add_product("Mouse", 800, 0)
+add_product("Keyboard", 1500,  8)
+add_product("Monitor",  12000,  3)
