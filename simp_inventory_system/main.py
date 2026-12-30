@@ -52,7 +52,19 @@ def update_stock(name, stock):
     print("Product not found!")
 
 
-# add_product("Laptop", 50000,  5)
-# add_product("Mouse", 800, 0)
-# add_product("Keyboard", 1500,  8)
-# add_product("Monitor",  12000,  3)
+def calculate_inventory_value():
+    """Calculate and display the total value of the inventory."""
+    if not products:
+        print("No products available...")
+        return
+    total = 0
+    for product in products:
+        total += product["price"]*product["stock"]
+    print("Total Inventory Value: ", total)
+
+
+add_product("Laptop", 50000,  5)
+add_product("Mouse", 800, 0)
+add_product("Keyboard", 1500,  8)
+add_product("Monitor",  12000,  3)
+calculate_inventory_value()
