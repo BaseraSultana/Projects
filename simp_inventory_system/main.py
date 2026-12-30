@@ -40,6 +40,17 @@ def search_product(name):
     print("Product not found!")
 
 
+def update_stock(name, stock):
+    if not products:
+        print("No products available...")
+        return
+    for product in products:
+        if name == product["name"]:
+            product["stock"].update(stock)
+            return
+    print("Product not found!")
+
+
 add_product("Laptop", 50000,  5)
 add_product("Mouse", 800, 0)
 add_product("Keyboard", 1500,  8)
