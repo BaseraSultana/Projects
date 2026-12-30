@@ -62,6 +62,17 @@ def update_stock(name, stock):
     print("Product not found!")
 
 
+def update_price(name, price):
+    if not products:
+        print("No products available...")
+        return
+    for product in products:
+        if name.casefold() == product["name"].casefold():
+            product["price"] = price
+            return
+    print("Product not found!")
+
+
 def calculate_inventory_value():
     """Calculate and display the total value of the inventory."""
     if not products:
@@ -72,8 +83,22 @@ def calculate_inventory_value():
         total += product["price"]*product["stock"]
     print("Total Inventory Value: ", total)
 
+# Create a program that stores products in a list of dictionaries.
 
-add_product("Laptop", 50000,  5)
-add_product("Mouse", 800, 0)
-add_product("Keyboard", 1500,  8)
-add_product("Monitor",  12000,  3)
+
+# Your program should have these functions:
+# Function	Responsibility
+# add_product()	Add a new product
+# display_products()	Display all products
+# search_product()	Find a product by name
+# update_stock()	Change available stock
+# calculate_inventory_value()	Calculate total inventory value
+# You don't have to complete this today. Focus on understanding how the functions interact.
+while True:
+    print("---Welcome To Simple Inventory System!!---\n", "1. Add Product", "2. Display Product",
+          "3. Search Product", "4. Update Stock", "5. ")
+
+# add_product("Laptop", 50000,  5)
+# add_product("Mouse", 800, 0)
+# add_product("Keyboard", 1500,  8)
+# add_product("Monitor",  12000,  3)
