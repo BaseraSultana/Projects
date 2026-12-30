@@ -52,9 +52,7 @@ def update_stock(name, stock):
     print("Product not found!")
 
 
-add_product("Laptop", 50000,  5)
-add_product("Mouse", 800, 0)
-add_product("Keyboard", 1500,  8)
-add_product("Monitor",  12000,  3)
-update_stock("laptop", 6)
-display_products()
+# add_product("Laptop", 50000,  5)
+# add_product("Mouse", 800, 0)
+# add_product("Keyboard", 1500,  8)
+# add_product("Monitor",  12000,  3)
