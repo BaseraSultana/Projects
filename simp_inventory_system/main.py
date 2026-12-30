@@ -1,4 +1,4 @@
-# main
+import json
 # Create a program that stores products in a list of dictionaries.
 
 # Your program should have these functions:
