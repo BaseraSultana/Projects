@@ -1,15 +1,22 @@
 import json
-# Create a program that stores products in a list of dictionaries.
+from pathlib import Path
 
-# Your program should have these functions:
-# Function	Responsibility
-# add_product()	Add a new product
-# display_products()	Display all products
-# search_product()	Find a product by name
-# update_stock()	Change available stock
-# calculate_inventory_value()	Calculate total inventory value
-# You don't have to complete this today. Focus on understanding how the functions interact.
-products = []
+JSON_FILE = Path(__file__).with_name("products.json")
+
+
+def load_products():
+    if JSON_FILE.exists():
+        with JSON_FILE.open("r", encoding="utf-8") as file:
+            return json.load(file)
+    return []
+
+
+def save_products():
+    with JSON_FILE.open("w", encoding="utf-8") as file:
+        json.dump(products, file, indent=4)
+
+
+products = load_products()
 
 
 def add_product(name, price, stock):
