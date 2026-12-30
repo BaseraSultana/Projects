@@ -41,12 +41,13 @@ def search_product(name):
 
 
 def update_stock(name, stock):
+    """Update the stock quantity for a product by name."""
     if not products:
         print("No products available...")
         return
     for product in products:
-        if name == product["name"]:
-            product["stock"].update(stock)
+        if name.casefold() == product["name"].casefold():
+            product["stock"] = stock
             return
     print("Product not found!")
 
@@ -55,4 +56,5 @@ add_product("Laptop", 50000,  5)
 add_product("Mouse", 800, 0)
 add_product("Keyboard", 1500,  8)
 add_product("Monitor",  12000,  3)
-search_product("app")
+update_stock("laptop", 6)
+display_products()
