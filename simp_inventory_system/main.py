@@ -63,6 +63,7 @@ def update_stock(name, stock):
 
 
 def update_price(name, price):
+    """Update the price for a product by name."""
     if not products:
         print("No products available...")
         return
