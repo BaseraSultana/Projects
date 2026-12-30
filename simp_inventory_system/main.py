@@ -96,8 +96,22 @@ def calculate_inventory_value():
 # calculate_inventory_value()	Calculate total inventory value
 # You don't have to complete this today. Focus on understanding how the functions interact.
 while True:
-    print("---Welcome To Simple Inventory System!!---\n", "1. Add Product", "2. Display Product",
-          "3. Search Product", "4. Update Stock", "5. ")
+    print("---Welcome To Simple Inventory System!!---\n")
+    main_menu = ("1. Add Product",
+                 "2. Display Product",
+                 "3. Search Product",
+                 "4. Update Stock",
+                 "5. Update Price",
+                 "6. Total Inventory Value",
+                 "7. Exit")
+    print("\n".join(main_menu))
+    choice = input("Enter Your Choice: ").strip()
+    try:
+        choice = int(choice)
+    except ValueError:
+        print("Enter a valid input.")
+    if choice not in "1,2,3,4,5,6,7":
+        print("Enter a number between 1 and 7.")
 
 # add_product("Laptop", 50000,  5)
 # add_product("Mouse", 800, 0)
