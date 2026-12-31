@@ -110,24 +110,67 @@ while True:
         choice = int(choice)
     except ValueError:
         print("Enter a valid input.")
-    if choice not in "1,2,3,4,5,6,7":
+        continue
+
+    if choice not in range(1, 8):
         print("Enter a number between 1 and 7.")
-    if choice == "1":
+        continue
+
+    if choice == 1:
         name_ = input("Enter the name of the product: ").strip()
         price_ = input(f"Enter the price of the {name_}: ").strip()
         stock_ = input(f"Enter the stock of {name_}: ").strip()
         if not name_:
             print("Enter a product name!")
         else:
-            add_product(name_, price_, stock_)
-            print("Product successfully added!")
-    elif choice == "2":
+            try:
+                price_ = float(price_)
+                stock_ = int(stock_)
+            except ValueError:
+                print("Please enter a valid price and stock!")
+            else:
+                add_product(name_, price_, stock_)
+                save_products()
+                print("Product successfully added!")
+    elif choice == 2:
         display_products()
-    elif choice == "3":
+    elif choice == 3:
         name_ = input("Enter the product name to search: ").strip()
-        search_product(name_)
-    elif choice == "4":
+        if not name_:
+            print("Enter a product name!")
+        else:
+            search_product(name_)
+    elif choice == 4:
         name_ = input("Enter the name of the product to update: ").strip()
+        stock_ = input("Enter the stock to be updated: ").strip()
+        if not name_:
+            print("Enter a product name!")
+        else:
+            try:
+                stock_ = int(stock_)
+            except ValueError:
+                print("Please enter a valid stock quantity!")
+            else:
+                update_stock(name_, stock_)
+                save_products()
+    elif choice == 5:
+        name_ = input("Enter the name of the product to update: ").strip()
+        price_ = input("Enter the price to be updated: ").strip()
+        if not name_:
+            print("Enter a product name!")
+        else:
+            try:
+                price_ = float(price_)
+            except ValueError:
+                print("Please enter a valid price!")
+            else:
+                update_price(name_, price_)
+                save_products()
+    elif choice == 6:
+        calculate_inventory_value()
+    elif choice == 7:
+        print("Goodbye!")
+        break
 
         # add_product("Laptop", 50000,  5)
         # add_product("Mouse", 800, 0)
