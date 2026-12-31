@@ -161,8 +161,3 @@ while True:
     elif choice == 7:
         print("Goodbye!")
         break
-
-        add_product("Laptop", 50000,  5)
-        add_product("Mouse", 800, 0)
-        add_product("Keyboard", 1500,  8)
-        add_product("Monitor",  12000,  3)
