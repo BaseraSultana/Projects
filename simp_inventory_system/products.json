@@ -3,5 +3,10 @@
         "name": "Laptop",
         "price": 70000.0,
         "stock": 6
+    },
+    {
+        "name": "22",
+        "price": 67.0,
+        "stock": 89
     }
 ]
