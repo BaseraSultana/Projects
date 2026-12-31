@@ -86,7 +86,6 @@ simp_inventory_system/
 
 - Prevent duplicate product names or combine their stock
 - Validate that prices and stock quantities are not negative
-- Report clearly when an update fails because a product was not found
 - Add the ability to delete a product
 - Add automated tests for inventory operations and JSON storage
 

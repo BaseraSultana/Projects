@@ -51,27 +51,21 @@ def search_product(name):
 
 
 def update_stock(name, stock):
-    """Update the stock quantity for a product by name."""
-    if not products:
-        print("No products available...")
-        return
+    """Update a product's stock and report whether it was found."""
     for product in products:
         if name.casefold() == product["name"].casefold():
             product["stock"] = stock
-            return
-    print("Product not found!")
+            return True
+    return False
 
 
 def update_price(name, price):
-    """Update the price for a product by name."""
-    if not products:
-        print("No products available...")
-        return
+    """Update a product's price and report whether it was found."""
     for product in products:
         if name.casefold() == product["name"].casefold():
             product["price"] = price
-            return
-    print("Product not found!")
+            return True
+    return False
 
 
 def calculate_inventory_value():
@@ -143,9 +137,11 @@ while True:
         except ValueError:
             print("Please enter a valid stock quantity!")
         else:
-            update_stock(name_, stock_)
-            save_products()
-            print("Stock successfully updated!")
+            if update_stock(name_, stock_):
+                save_products()
+                print("Stock successfully updated!")
+            else:
+                print("Product not found!")
     elif choice == 5:
         name_ = input("Enter the name of the product to update: ").strip()
         if not name_:
@@ -157,9 +153,11 @@ while True:
         except ValueError:
             print("Please enter a valid price!")
         else:
-            update_price(name_, price_)
-            save_products()
-            print("Price updated successfully!")
+            if update_price(name_, price_):
+                save_products()
+                print("Price updated successfully!")
+            else:
+                print("Product not found!")
     elif choice == 6:
         calculate_inventory_value()
     elif choice == 7:
