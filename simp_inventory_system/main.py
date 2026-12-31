@@ -84,17 +84,7 @@ def calculate_inventory_value():
         total += product["price"]*product["stock"]
     print("Total Inventory Value: ", total)
 
-# Create a program that stores products in a list of dictionaries.
 
-
-# Your program should have these functions:
-# Function	Responsibility
-# add_product()	Add a new product
-# display_products()	Display all products
-# search_product()	Find a product by name
-# update_stock()	Change available stock
-# calculate_inventory_value()	Calculate total inventory value
-# You don't have to complete this today. Focus on understanding how the functions interact.
 while True:
     print("---Welcome To Simple Inventory System!!---\n")
     main_menu = ("1. Add Product",
