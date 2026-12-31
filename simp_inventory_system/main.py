@@ -143,6 +143,7 @@ while True:
             else:
                 update_stock(name_, stock_)
                 save_products()
+                print("Stock successfully updated!")
     elif choice == 5:
         name_ = input("Enter the name of the product to update: ").strip()
         price_ = input("Enter the price to be updated: ").strip()
@@ -156,6 +157,7 @@ while True:
             else:
                 update_price(name_, price_)
                 save_products()
+                print("Price updated successfully!")
     elif choice == 6:
         calculate_inventory_value()
     elif choice == 7:
