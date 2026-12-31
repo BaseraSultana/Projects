@@ -112,6 +112,14 @@ while True:
         print("Enter a valid input.")
     if choice not in "1,2,3,4,5,6,7":
         print("Enter a number between 1 and 7.")
+    if choice == "1":
+        name = input("Enter the name of the product: ").strip()
+        price = input(f"Enter the price of the {name}: ").strip()
+        stock = input(f"Enter the stock of {name}: ").strip()
+        if not name:
+            print("Enter a product name!")
+            return
+
 
 # add_product("Laptop", 50000,  5)
 # add_product("Mouse", 800, 0)
