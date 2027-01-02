@@ -102,13 +102,11 @@ def calculate_inventory_value():
 
 def delete_product(name):
     """Delete a product by name and report whether it was found."""
-    if not products:
-        print("No products available to delete.")
-    for product in products:
+    for index, product in enumerate(products):
         if product["name"].casefold() == name.casefold():
-            del product
-            return
-        print("Product not found.")
+            del products[index]
+            return True
+    return False
 
 
 while True:
@@ -129,8 +127,8 @@ while True:
         print("Enter a valid input.")
         continue
 
-    if choice not in range(1, 8):
-        print("Enter a number between 1 and 7.")
+    if choice not in range(1, 9):
+        print("Enter a number between 1 and 8.")
         continue
 
     if choice == 1:
@@ -144,11 +142,12 @@ while True:
         try:
             price_ = float(price_)
             stock_ = int(stock_)
-            if price_ or stock_ < 0:
-                print("Input cannot be negative!")
         except ValueError:
             print("Please enter a valid price and stock!")
         else:
+            if price_ < 0 or stock_ < 0:
+                print("Input cannot be negative!")
+                continue
             result = add_product(name_, price_, stock_)
             if result == "cancelled":
                 continue
@@ -204,7 +203,11 @@ while True:
         if not name_:
             print("Enter a product name!")
             continue
-        delete_product(name_)
+        if delete_product(name_):
+            save_products()
+            print("Product successfully deleted!")
+        else:
+            print("Product not found!")
     elif choice == 8:
         print("Goodbye!")
         break
