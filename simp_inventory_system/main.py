@@ -28,6 +28,7 @@ def add_product(name, price, stock):
         if product["name"] == name:
             print("The product name already exists.\n",
                   "1. Combine the stock\n", "2. Return")
+            choice_ = input("Enter your choice: ").strip()
     products.append({"name": name, "price": price, "stock": stock})
 
 
