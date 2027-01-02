@@ -31,6 +31,8 @@ def add_product(name, price, stock):
             choice_ = input("Enter your choice: ").strip()
             try:
                 choice = int(choice)
+            except ValueError:
+                print("Invalid Input!")
             if choice == 1:
                 product["stock"] += stock
                 return
