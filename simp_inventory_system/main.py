@@ -108,8 +108,7 @@ def delete_product(name):
         if product["name"].casefold() == name.casefold():
             del product
             return
-        else:
-            print("Product not found.")
+        print("Product not found.")
 
 
 while True:
