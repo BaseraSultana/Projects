@@ -25,21 +25,27 @@ products = load_products()
 def add_product(name, price, stock):
     """Add a product to the inventory."""
     for product in products:
-        if product["name"] == name:
-            print("The product name already exists.\n",
-                  "1. Combine the stock\n", "2. Return")
-            choice_ = input("Enter your choice: ").strip()
-            try:
-                choice = int(choice)
-            except ValueError:
-                print("Invalid Input!")
-            if choice == 1:
-                product["stock"] += stock
-                return
-            elif choice == 2:
-                return
+        if product["name"].casefold() == name.casefold():
+            print("The product name already exists.")
+            print("1. Combine the stock")
+            print("2. Return")
+            while True:
+                choice_ = input("Enter your choice: ").strip()
+                try:
+                    choice_ = int(choice_)
+                except ValueError:
+                    print("Invalid Input!")
+                    continue
+
+                if choice_ == 1:
+                    product["stock"] += stock
+                    return "combined"
+                if choice_ == 2:
+                    return "cancelled"
+                print("Enter 1 or 2.")
 
     products.append({"name": name, "price": price, "stock": stock})
+    return "added"
 
 
 def display_products():
@@ -129,9 +135,14 @@ while True:
         except ValueError:
             print("Please enter a valid price and stock!")
         else:
-            add_product(name_, price_, stock_)
+            result = add_product(name_, price_, stock_)
+            if result == "cancelled":
+                continue
             save_products()
-            print("Product successfully added!")
+            if result == "combined":
+                print("Product stock successfully combined!")
+            else:
+                print("Product successfully added!")
     elif choice == 2:
         display_products()
     elif choice == 3:
