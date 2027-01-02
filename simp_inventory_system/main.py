@@ -100,6 +100,17 @@ def calculate_inventory_value():
     print("Total Inventory Value: ", total)
 
 
+def delete_product(name):
+    if not products:
+        print("No products available to delete.")
+    for product in products:
+        if product["name"].casefold() == name.casefold():
+            del product
+            return
+        else:
+            print("Product not found.")
+
+
 while True:
     print("---Welcome To Simple Inventory System!!---\n")
     main_menu = ("1. Add Product",
@@ -108,7 +119,8 @@ while True:
                  "4. Update Stock",
                  "5. Update Price",
                  "6. Total Inventory Value",
-                 "7. Exit")
+                 "7. Delete Product",
+                 "8. Exit")
     print("\n".join(main_menu))
     choice = input("Enter Your Choice: ").strip()
     try:
@@ -189,5 +201,7 @@ while True:
     elif choice == 6:
         calculate_inventory_value()
     elif choice == 7:
+
+    elif choice == 8:
         print("Goodbye!")
         break
