@@ -24,6 +24,10 @@ products = load_products()
 
 def add_product(name, price, stock):
     """Add a product to the inventory."""
+    for product in products:
+        if product["name"] == name:
+            print("The product name already exists.\n",
+                  "1. Combine the stock\n", "2. Return")
     products.append({"name": name, "price": price, "stock": stock})
 
 
