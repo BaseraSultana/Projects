@@ -132,6 +132,8 @@ while True:
         try:
             price_ = float(price_)
             stock_ = int(stock_)
+            if price_ or stock_ < 0:
+                print("Input cannot be negative!")
         except ValueError:
             print("Please enter a valid price and stock!")
         else:
