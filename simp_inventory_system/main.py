@@ -101,6 +101,7 @@ def calculate_inventory_value():
 
 
 def delete_product(name):
+    """Delete a product by name and report whether it was found."""
     if not products:
         print("No products available to delete.")
     for product in products:
@@ -164,8 +165,7 @@ while True:
         if not name_:
             print("Enter a product name!")
             continue
-        else:
-            search_product(name_)
+        search_product(name_)
     elif choice == 4:
         name_ = input("Enter the name of the product to update: ").strip()
         if not name_:
@@ -201,7 +201,11 @@ while True:
     elif choice == 6:
         calculate_inventory_value()
     elif choice == 7:
-
+        name_ = input("Enter the product name to delete: ").strip()
+        if not name_:
+            print("Enter a product name!")
+            continue
+        delete_product(name_)
     elif choice == 8:
         print("Goodbye!")
         break
